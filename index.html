@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Aetherbound — Sky Courier</title>
+    <link rel="stylesheet" href="./css/style.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Outfit:wght@300;400;500;600&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <div id="app">
+      <canvas id="game"></canvas>
+
+      <div id="vignette"></div>
+
+      <header id="hud" class="hidden">
+        <div class="hud-left">
+          <div class="brand-mini">AETHERBOUND</div>
+          <div id="world-name" class="world-name">Sunmeadow</div>
+        </div>
+        <div class="hud-center">
+          <div class="stat">
+            <span class="stat-label">Shards</span>
+            <span id="hud-shards">000</span>
+          </div>
+          <div class="stat">
+            <span class="stat-label">Score</span>
+            <span id="hud-score">000000</span>
+          </div>
+          <div class="stat">
+            <span class="stat-label">Lives</span>
+            <span id="hud-lives">3</span>
+          </div>
+        </div>
+        <div class="hud-right">
+          <div class="meter-wrap">
+            <span class="stat-label">Sun Charge</span>
+            <div class="meter"><div id="hud-charge"></div></div>
+          </div>
+          <div class="prism-row" id="hud-prisms">◆ ◆ ◆</div>
+        </div>
+      </header>
+
+      <section id="title-screen" class="screen">
+        <div class="screen-card">
+          <p class="eyebrow">A Sky Courier Adventure</p>
+          <h1>AETHERBOUND</h1>
+          <p class="lede">
+            Cross the floating isles as Nico, recover the Sun Prisms, and keep the
+            lanterns of the realm burning. Run, leap, stomp, and leave luminous
+            echoes of your jumps behind you.
+          </p>
+          <div class="actions">
+            <button id="btn-start" class="btn primary">Begin Journey</button>
+            <button id="btn-how" class="btn ghost">How to Play</button>
+          </div>
+          <p class="hint">Keyboard recommended · Headphones optional</p>
+        </div>
+      </section>
+
+      <section id="how-screen" class="screen hidden">
+        <div class="screen-card wide">
+          <p class="eyebrow">Field Notes</p>
+          <h2>How to Play</h2>
+          <div class="how-grid">
+            <div>
+              <h3>Movement</h3>
+              <p><kbd>A</kbd> <kbd>D</kbd> or arrows to run. <kbd>Space</kbd> to jump. Hold jump for height.</p>
+            </div>
+            <div>
+              <h3>Echo Leap</h3>
+              <p>Land after a long jump and a brief luminous echo of your path remains. Use it as a bridge.</p>
+            </div>
+            <div>
+              <h3>Sun Charge</h3>
+              <p>Collect shards to fill the meter. Press <kbd>Shift</kbd> to dash through the air.</p>
+            </div>
+            <div>
+              <h3>Combat</h3>
+              <p>Stomp moss-burrs and shellbacks. With an Ember Bloom, press <kbd>J</kbd> to cast sparks.</p>
+            </div>
+            <div>
+              <h3>Secrets</h3>
+              <p>Strike gold sigil blocks from below. Find three prisms on every isle.</p>
+            </div>
+            <div>
+              <h3>Pause</h3>
+              <p>Press <kbd>Esc</kbd> to pause. Reach the sun-banner to finish a stage.</p>
+            </div>
+          </div>
+          <div class="actions">
+            <button id="btn-how-back" class="btn primary">Return</button>
+          </div>
+        </div>
+      </section>
+
+      <section id="pause-screen" class="screen hidden">
+        <div class="screen-card">
+          <p class="eyebrow">Paused</p>
+          <h2>The isles wait</h2>
+          <div class="actions">
+            <button id="btn-resume" class="btn primary">Resume</button>
+            <button id="btn-restart" class="btn ghost">Restart Stage</button>
+            <button id="btn-quit" class="btn ghost">Title</button>
+          </div>
+        </div>
+      </section>
+
+      <section id="clear-screen" class="screen hidden">
+        <div class="screen-card">
+          <p class="eyebrow">Stage Clear</p>
+          <h2 id="clear-title">Sunmeadow restored</h2>
+          <p id="clear-stats" class="lede"></p>
+          <div class="actions">
+            <button id="btn-next" class="btn primary">Continue</button>
+          </div>
+        </div>
+      </section>
+
+      <section id="over-screen" class="screen hidden">
+        <div class="screen-card">
+          <p class="eyebrow">The lanterns dim</p>
+          <h2>Journey Ended</h2>
+          <p class="lede">Rise again. The sky still needs a courier.</p>
+          <div class="actions">
+            <button id="btn-retry" class="btn primary">Try Again</button>
+            <button id="btn-over-title" class="btn ghost">Title</button>
+          </div>
+        </div>
+      </section>
+
+      <section id="win-screen" class="screen hidden">
+        <div class="screen-card">
+          <p class="eyebrow">The realm is lit</p>
+          <h2>Aetherbound</h2>
+          <p id="win-stats" class="lede"></p>
+          <div class="actions">
+            <button id="btn-win-title" class="btn primary">Return to Title</button>
+          </div>
+        </div>
+      </section>
+
+      <div id="toast" class="hidden"></div>
+    </div>
+
+    <script type="module" src="./src/main.ts"></script>
+  </body>
+</html>

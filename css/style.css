@@ -1,0 +1,274 @@
+:root {
+  --ink: #0c1016;
+  --paper: #f4efe4;
+  --gold: #d7b56d;
+  --gold-soft: #f0ddb0;
+  --crimson: #b43b3b;
+  --teal: #2f6f73;
+  --panel: rgba(10, 14, 20, 0.72);
+  --line: rgba(215, 181, 109, 0.35);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: #07090d;
+  color: var(--paper);
+  font-family: "Outfit", "Segoe UI", sans-serif;
+}
+
+#app,
+#game {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+#vignette {
+  pointer-events: none;
+  position: fixed;
+  inset: 0;
+  background: radial-gradient(ellipse at center, transparent 52%, rgba(0, 0, 0, 0.42) 100%);
+  z-index: 2;
+}
+
+#hud {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 4;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  padding: 18px 24px;
+  pointer-events: none;
+  background: linear-gradient(to bottom, rgba(7, 9, 13, 0.55), transparent);
+}
+
+.hidden {
+  display: none !important;
+}
+
+.brand-mini {
+  font-family: "Cinzel", Palatino, serif;
+  letter-spacing: 0.28em;
+  font-size: 12px;
+  color: var(--gold-soft);
+}
+
+.world-name {
+  margin-top: 4px;
+  font-size: 18px;
+  font-weight: 500;
+}
+
+.hud-center {
+  display: flex;
+  gap: 28px;
+}
+
+.stat {
+  text-align: center;
+}
+
+.stat-label {
+  display: block;
+  font-size: 11px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: rgba(244, 239, 228, 0.62);
+}
+
+.stat span:last-child,
+#hud-shards,
+#hud-score,
+#hud-lives {
+  font-variant-numeric: tabular-nums;
+  font-size: 22px;
+  font-weight: 600;
+}
+
+.hud-right {
+  min-width: 180px;
+  text-align: right;
+}
+
+.meter {
+  margin-top: 6px;
+  height: 8px;
+  border: 1px solid var(--line);
+  background: rgba(255, 255, 255, 0.06);
+  overflow: hidden;
+}
+
+#hud-charge {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, #c9842a, #f3d48a);
+  box-shadow: 0 0 12px rgba(243, 212, 138, 0.55);
+}
+
+.prism-row {
+  margin-top: 10px;
+  letter-spacing: 0.2em;
+  color: rgba(244, 239, 228, 0.35);
+  font-size: 14px;
+}
+
+.prism-row .got {
+  color: var(--gold);
+  text-shadow: 0 0 10px rgba(215, 181, 109, 0.8);
+}
+
+.screen {
+  position: fixed;
+  inset: 0;
+  z-index: 6;
+  display: grid;
+  place-items: center;
+  background:
+    linear-gradient(180deg, rgba(7, 9, 13, 0.28), rgba(7, 9, 13, 0.62)),
+    radial-gradient(circle at 20% 20%, rgba(215, 181, 109, 0.12), transparent 40%);
+}
+
+.screen-card {
+  width: min(560px, calc(100% - 40px));
+  padding: 36px 38px 32px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.45);
+  backdrop-filter: blur(16px);
+}
+
+.screen-card.wide {
+  width: min(760px, calc(100% - 40px));
+}
+
+.eyebrow {
+  margin: 0 0 8px;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  font-size: 11px;
+  color: var(--gold);
+}
+
+h1,
+h2 {
+  margin: 0 0 12px;
+  font-family: "Cinzel", Palatino, serif;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+
+h1 {
+  font-size: clamp(36px, 6vw, 56px);
+}
+
+h2 {
+  font-size: 32px;
+}
+
+h3 {
+  margin: 0 0 6px;
+  font-size: 15px;
+  color: var(--gold-soft);
+}
+
+.lede,
+.how-grid p,
+.hint {
+  color: rgba(244, 239, 228, 0.8);
+  line-height: 1.55;
+}
+
+.lede {
+  margin: 0 0 24px;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.btn {
+  appearance: none;
+  border: 1px solid var(--line);
+  background: transparent;
+  color: var(--paper);
+  padding: 12px 18px;
+  font: inherit;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.btn.primary {
+  background: linear-gradient(180deg, #e0c27a, #b89145);
+  color: #1a1408;
+  border-color: #f0ddb0;
+  font-weight: 600;
+}
+
+.btn.ghost:hover,
+.btn.primary:hover {
+  filter: brightness(1.08);
+}
+
+.hint {
+  margin: 18px 0 0;
+  font-size: 13px;
+}
+
+.how-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px 22px;
+  margin-bottom: 22px;
+}
+
+kbd {
+  display: inline-block;
+  min-width: 1.4em;
+  padding: 1px 6px;
+  border: 1px solid var(--line);
+  background: rgba(255, 255, 255, 0.06);
+  font-family: inherit;
+  font-size: 12px;
+}
+
+#toast {
+  position: fixed;
+  left: 50%;
+  bottom: 36px;
+  transform: translateX(-50%);
+  z-index: 5;
+  padding: 10px 16px;
+  border: 1px solid var(--line);
+  background: var(--panel);
+  letter-spacing: 0.08em;
+  font-size: 13px;
+}
+
+@media (max-width: 760px) {
+  .hud-center {
+    gap: 14px;
+  }
+
+  .how-grid {
+    grid-template-columns: 1fr;
+  }
+
+  #hud {
+    padding: 12px;
+  }
+}

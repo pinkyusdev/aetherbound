@@ -1,0 +1,28 @@
+{
+  "name": "aetherbound",
+  "version": "1.0.0",
+  "description": "Aetherbound — a professional 3D sky-courier platformer",
+  "type": "module",
+  "scripts": {
+    "start": "vite",
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc --noEmit"
+  },
+  "keywords": [
+    "game",
+    "platformer",
+    "threejs",
+    "typescript"
+  ],
+  "license": "MIT",
+  "dependencies": {
+    "three": "^0.188.0"
+  },
+  "devDependencies": {
+    "@types/three": "^0.188.0",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.6"
+  }
+}
